@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aula 40 min - Custos de Manutenção de Estoque</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
+      color: #1f2d3d;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0d6efd, #3da5ff);
+      color: white;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 12px 30px rgba(13,110,253,.18);
+    }
+    .card-soft {
+      border: 0;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(31,45,61,.08);
+    }
+    .tag-time {
+      background: #e7f1ff;
+      color: #0d6efd;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 700;
+      display: inline-block;
+      font-size: .9rem;
+    }
+    .formula-box {
+      background: #f8f9fa;
+      border-left: 6px solid #198754;
+      border-radius: 14px;
+      padding: 16px;
+      font-weight: 700;
+    }
+    .step-num {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #0d6efd;
+      color: #fff;
+      font-weight: 700;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+    .highlight {
+      background: #fff3cd;
+      border-radius: 12px;
+      padding: 2px 8px;
+      font-weight: 700;
+    }
+    .tip {
+      background: #ecfdf3;
+      border-left: 5px solid #198754;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .exercise-card {
+      border: 2px dashed #cfe2ff;
+      border-radius: 18px;
+      padding: 18px;
+      background: white;
+      height: 100%;
+    }
+    footer {
+      color: #5c6b7a;
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-4 py-lg-5">
+    <section class="hero mb-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <h1 class="fw-bold mb-3">📦 Aula de 40 minutos: Cálculo dos custos de manutenção de inventário/estoque</h1>
+          <p class="mb-3 fs-5">Turma de Logística — atividade com storytelling, raciocínio passo a passo, cálculo guiado e exercícios práticos.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge text-bg-light">⏱️ 40 min</span>
+            <span class="badge text-bg-light">🧮 Cálculos</span>
+            <span class="badge text-bg-light">🚚 Contexto logístico</span>
+            <span class="badge text-bg-light">🎯 Aplicação prática</span>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="bg-white text-dark rounded-4 p-3 shadow-sm">
+            <h5 class="fw-bold">🎓 Objetivo da aula</h5>
+            <p class="mb-0">Compreender quanto custa manter mercadorias paradas em estoque e como esse valor impacta a decisão de compra, armazenagem e reposição.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card card-soft mb-4">
+      <div class="card-body p-4">
+        <h2 class="fw-bold mb-3">🗺️ Roteiro rápido da aula</h2>
+        <div class="row g-3">
+          <div class="col-md-3"><div class="p-3 bg-light rounded-4"><span class="tag-time">0–5 min</span><p class="mb-0 mt-2"><strong>Contexto</strong><br>Entender o problema.</p></div></div>
+          <div class="col-md-3"><div class="p-3 bg-light rounded-4"><span class="tag-time">5–18 min</span><p class="mb-0 mt-2"><strong>Conceito</strong><br>O que é custo de manutenção.</p></div></div>
+          <div class="col-md-3"><div class="p-3 bg-light rounded-4"><span class="tag-time">18–30 min</span><p class="mb-0 mt-2"><strong>Cálculo</strong><br>Resolver o caso passo a passo.</p></div></div>
+          <div class="col-md-3"><div class="p-3 bg-light rounded-4"><span class="tag-time">30–40 min</span><p class="mb-0 mt-2"><strong>Fixação</strong><br>Exercícios individuais.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card card-soft mb-4">
+      <div class="card-body p-4">
+        <h2 class="fw-bold mb-3">📖 Storytelling: o desafio do CD Rota Ágil</h2>
+        <p>Marina é assistente de logística em um centro de distribuição chamado <strong>Rota Ágil</strong>. A empresa vende <strong>caixas organizadoras plásticas</strong> para lojas e e-commerces. Nos últimos meses, o gestor percebeu que havia produto demais parado no estoque. Em uma reunião, ele lançou a pergunta:</p>
+        <div class="alert alert-primary rounded-4 border-0">
+          <strong>“Não basta saber quanto compramos. Precisamos saber quanto custa manter esse estoque parado.”</strong>
+        </div>
+        <p>Agora Marina precisa calcular o <strong>custo de manutenção de estoque</strong> para apresentar uma estimativa anual e mensal ao gestor.</p>
+      </div>
+    </section>
+
+    <section class="row g-4 mb-4">
+      <div class="col-lg-6">
+        <div class="card card-soft h-100">
+          <div class="card-body p-4">
+            <h3 class="fw-bold mb-3">📚 Dados do caso</h3>
+            <ul class="mb-0">
+              <li>Estoque inicial: <strong>1.000 unidades</strong></li>
+              <li>Estoque final: <strong>600 unidades</strong></li>
+              <li>Custo unitário do produto: <strong>R$ 80,00</strong></li>
+              <li>Taxa anual de custo de capital: <strong>10%</strong></li>
+              <li>Taxa anual de armazenagem: <strong>4%</strong></li>
+              <li>Taxa anual de seguro: <strong>1%</strong></li>
+              <li>Taxa anual de perdas/obsolescência: <strong>3%</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card card-soft h-100">
+          <div class="card-body p-4">
+            <h3 class="fw-bold mb-3">🧠 Ideia central</h3>
+            <p>O custo de manutenção de estoque representa o valor gasto para <strong>manter produtos armazenados ao longo do tempo</strong>. Esse custo pode envolver:</p>
+            <ul class="mb-0">
+              <li>💸 dinheiro investido parado no estoque</li>
+              <li>🏢 espaço físico ocupado</li>
+              <li>🛡️ seguro</li>
+              <li>⚠️ risco de perdas, avarias e obsolescência</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card card-soft mb-4">
+      <div class="card-body p-4">
+        <h2 class="fw-bold mb-3">🧮 Fórmulas que vamos usar</h2>
+        <div class="formula-box mb-3">1) Estoque médio = (Estoque inicial + Estoque final) ÷ 2</div>
+        <div class="formula-box mb-3">2) Valor médio do estoque = Estoque médio × Custo unitário</div>
+        <div class="formula-box">3) Custo de manutenção = Valor médio do estoque × Taxa total anual</div>
+      </div>
+    </section>
+
+    <section class="card card-soft mb-4">
+      <div class="card-body p-4">
+        <h2 class="fw-bold mb-4">🔎 Resolução passo a passo</h2>
+
+        <div class="mb-4">
+          <div class="d-flex align-items-start">
+            <span class="step-num">1</span>
+            <div>
+              <h4 class="fw-bold">Calcular o estoque médio</h4>
+              <p>Somamos o estoque inicial e o estoque final, depois dividimos por 2.</p>
+              <div class="alert alert-light border rounded-4">
+                Estoque médio = (1.000 + 600) ÷ 2<br>
+                Estoque médio = 1.600 ÷ 2<br>
+                <strong>Estoque médio = 800 unidades</strong>
+              </div>
+              <div class="tip">💡 Dica: o estoque médio mostra a quantidade típica mantida no período. Não usamos apenas o estoque inicial, porque ele pode distorcer a análise.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <div class="d-flex align-items-start">
+            <span class="step-num">2</span>
+            <div>
+              <h4 class="fw-bold">Calcular o valor médio do estoque</h4>
+              <p>Agora transformamos quantidade em dinheiro.</p>
+              <div class="alert alert-light border rounded-4">
+                Valor médio do estoque = 800 × R$ 80,00<br>
+                <strong>Valor médio do estoque = R$ 64.000,00</strong>
+              </div>
+              <div class="tip">💡 Dica: sempre que possível, destaque esse valor. É sobre ele que as taxas de manutenção serão aplicadas.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <div class="d-flex align-items-start">
+            <span class="step-num">3</span>
+            <div>
+              <h4 class="fw-bold">Somar a taxa total anual de manutenção</h4>
+              <p>Vamos reunir todas as parcelas do custo.</p>
+              <div class="alert alert-light border rounded-4">
+                Taxa total = 10% + 4% + 1% + 3%<br>
+                <strong>Taxa total = 18% ao ano</strong>
+              </div>
+              <div class="tip">💡 Dica: se a questão trouxer várias taxas separadas, some tudo antes de aplicar ao valor médio do estoque.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <div class="d-flex align-items-start">
+            <span class="step-num">4</span>
+            <div>
+              <h4 class="fw-bold">Calcular o custo anual de manutenção</h4>
+              <p>Agora aplicamos a taxa total anual ao valor médio do estoque.</p>
+              <div class="alert alert-light border rounded-4">
+                Custo anual = R$ 64.000,00 × 18%<br>
+                Custo anual = R$ 64.000,00 × 0,18<br>
+                <strong>Custo anual = R$ 11.520,00</strong>
+              </div>
+              <div class="tip">💡 Dica: transforme a porcentagem em número decimal antes de multiplicar. Exemplo: 18% = 0,18.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-2">
+          <div class="d-flex align-items-start">
+            <span class="step-num">5</span>
+            <div>
+              <h4 class="fw-bold">Descobrir o custo mensal aproximado</h4>
+              <p>Para facilitar a gestão, o gestor pediu uma visão mensal.</p>
+              <div class="alert alert-light border rounded-4">
+                Custo mensal = R$ 11.520,00 ÷ 12<br>
+                <strong>Custo mensal = R$ 960,00</strong>
+              </div>
+              <div class="alert alert-success rounded-4 border-0">
+                ✅ <strong>Conclusão do caso:</strong> manter esse estoque gera um custo aproximado de <span class="highlight">R$ 11.520,00 por ano</span> ou <span class="highlight">R$ 960,00 por mês</span>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card card-soft mb-4">
+      <div class="card-body p-4">
+        <h2 class="fw-bold mb-3">📌 Interpretação gerencial</h2>
+        <p>Depois de calcular, Marina percebeu que manter estoque em excesso pode comprometer o caixa da empresa. Com isso, ela levou três recomendações para a reunião:</p>
+        <ul class="mb-0">
+          <li>Reduzir compras acima da necessidade real.</li>
+          <li>Melhorar a previsão de demanda.</li>
+          <li>Acompanhar itens de baixa rotatividade com mais atenção.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card card-soft mb-4">
+      <div class="card-body p-4">
+        <h2 class="fw-bold mb-3">⚠️ Erros comuns</h2>
+        <div class="row g-3">
+          <div class="col-md-4"><div class="p-3 bg-light rounded-4 h-100"><strong>Erro 1</strong><br>Usar apenas o estoque inicial e esquecer o estoque médio.</div></div>
+          <div class="col-md-4"><div class="p-3 bg-light rounded-4 h-100"><strong>Erro 2</strong><br>Somar valores em reais com percentuais sem organizar as etapas.</div></div>
+          <div class="col-md-4"><div class="p-3 bg-light rounded-4 h-100"><strong>Erro 3</strong><br>Aplicar a taxa ao número de unidades, e não ao valor monetário do estoque.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card card-soft mb-4">
+      <div class="card-body p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+          <h2 class="fw-bold mb-0">✍️ Exercícios de fixação</h2>
+          <button class="btn btn-primary rounded-pill px-4" onclick="alternarDicas()">Mostrar/Ocultar dicas</button>
+        </div>
+        <p class="mb-4">Resolva os exercícios abaixo seguindo o mesmo raciocínio: estoque médio → valor médio do estoque → taxa total → custo de manutenção.</p>
+
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="exercise-card">
+              <h5 class="fw-bold">Exercício 1 🚛</h5>
+              <p>Uma transportadora mantém em estoque <strong>pneus de reposição</strong> para sua frota.</p>
+              <ul>
+                <li>Estoque inicial: 300 unidades</li>
+                <li>Estoque final: 180 unidades</li>
+                <li>Custo unitário: R$ 500,00</li>
+                <li>Taxa de capital: 9%</li>
+                <li>Taxa de armazenagem: 3%</li>
+                <li>Taxa de seguro: 1%</li>
+                <li>Taxa de perdas: 2%</li>
+              </ul>
+              <p class="dica-exercicio text-success fw-bold d-none">Dica: some as taxas primeiro e transforme o percentual em decimal.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="exercise-card">
+              <h5 class="fw-bold">Exercício 2 🧴</h5>
+              <p>Um distribuidor de produtos de limpeza deseja calcular o custo de manutenção de seu estoque de <strong>galões de detergente</strong>.</p>
+              <ul>
+                <li>Estoque inicial: 1.200 unidades</li>
+                <li>Estoque final: 800 unidades</li>
+                <li>Custo unitário: R$ 35,00</li>
+                <li>Taxa de capital: 11%</li>
+                <li>Taxa de armazenagem: 5%</li>
+                <li>Taxa de seguro: 1%</li>
+                <li>Taxa de perdas: 2%</li>
+              </ul>
+              <p class="dica-exercicio text-success fw-bold d-none">Dica: primeiro descubra quantas unidades, em média, ficaram estocadas no período.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="exercise-card">
+              <h5 class="fw-bold">Exercício 3 💻</h5>
+              <p>Uma empresa de tecnologia mantém em estoque <strong>monitores</strong> para reposição de contratos corporativos.</p>
+              <ul>
+                <li>Estoque inicial: 150 unidades</li>
+                <li>Estoque final: 90 unidades</li>
+                <li>Custo unitário: R$ 900,00</li>
+                <li>Taxa de capital: 12%</li>
+                <li>Taxa de armazenagem: 4%</li>
+                <li>Taxa de seguro: 1,5%</li>
+                <li>Taxa de obsolescência: 3,5%</li>
+              </ul>
+              <p class="dica-exercicio text-success fw-bold d-none">Dica: atenção ao percentual com decimal: 1,5% e 3,5%.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="exercise-card">
+              <h5 class="fw-bold">Exercício 4 🍫</h5>
+              <p>Um operador logístico atende uma indústria alimentícia e mantém estoque de <strong>caixas de chocolate premium</strong>.</p>
+              <ul>
+                <li>Estoque inicial: 900 unidades</li>
+                <li>Estoque final: 500 unidades</li>
+                <li>Custo unitário: R$ 60,00</li>
+                <li>Taxa de capital: 10%</li>
+                <li>Taxa de armazenagem: 4%</li>
+                <li>Taxa de seguro: 1%</li>
+                <li>Taxa de perdas/validade: 5%</li>
+              </ul>
+              <p class="dica-exercicio text-success fw-bold d-none">Dica: depois do custo anual, tente também achar o custo mensal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card card-soft mb-4">
+      <div class="card-body p-4">
+        <h2 class="fw-bold mb-3">🌟 Dicas importantes para a prova e para a prática</h2>
+        <ul class="mb-0">
+          <li>Leia com atenção se a taxa é <strong>anual</strong> ou <strong>mensal</strong>.</li>
+          <li>Se houver mais de uma taxa, organize tudo antes de calcular.</li>
+          <li>Unidade não recebe percentual de manutenção; quem recebe é o <strong>valor em reais do estoque</strong>.</li>
+          <li>Na prática, estoques altos podem gerar custos invisíveis e reduzir a competitividade.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="text-center py-3">
+      Material para aula técnica de Logística • Custos de manutenção de estoque 📦
+    </footer>
+  </div>
+
+  <script>
+    function alternarDicas() {
+      const dicas = document.querySelectorAll('.dica-exercicio');
+      dicas.forEach(dica => dica.classList.toggle('d-none'));
+    }
+  </script>
+</body>
+</html>
